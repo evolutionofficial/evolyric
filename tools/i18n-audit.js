@@ -23,6 +23,7 @@ await step('preferences',()=>p.click('#gmenu .mi:nth-child(1)'));await p.click('
 await step('tour',async()=>{await p.evaluate(()=>tourStart());for(let k=0;k<16;k++){await p.waitForTimeout(450);await scan('tour '+k);await p.click('#tour .tnx')}});
 for(const [i,n] of [[2,'help'],]){await p.click('#gear');await p.click('#gmenu .mi:nth-child(2)');await scan('help');
   for(let r=3;r<=4;r++){await step('help doc '+r,()=>p.click('#helpbody .srow:nth-child('+r+')'));await p.click('#dcX')}await p.click('#hpX')}
+await step('vocal tuner',async()=>{await p.click('#gear');await p.click('#gmenu .mi:nth-child(3)');await p.evaluate(()=>{tunUI.micMsg=tunerMsg('blocked');tunerPaint({state:'tracking',name:'A',octave:3,midi:57,cents:-12,conf:88,ok:false})})});await p.click('#tnX');
 await step('account settings',async()=>{await p.click('#avb');await p.click('#amenu .mi:has-text("Pengaturan Akun")')});
 await step('subscription',()=>p.click('#acctbody button.srow >> nth=0'));await p.click('#dcX');
 await step('backup',()=>p.click('#acctbody button.srow >> nth=1'));await p.click('#dcX');await p.click('#acX');

@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## v183 – Vocal tuner
+- New **Vocal tuner** page, opened from the gear menu on Home. It shows the note you sing (name and octave), a confidence %, and a bar for how many cents flat or sharp you are, with In tune highlighted. A4 (415–466 Hz) and sharps or flats can be set on the page and are remembered on this device.
+- The microphone is on **only while this page is open**. Opening a song, the editor, Home or any other page lets go of it again; the screen is only kept awake while the tuner listens.
+- The engine is `www/tune.js`, built from EvoTune (`tools/build-embed.mjs` there), so a fix in EvoTune's vocal tuner can be copied over as one file.
+- Tests in `tests/tuner.test.js`.
+
 ## v182 – Chords moved to EvoChords
 - v182: chords are written in EvoChords now. EvoLyric no longer shows or edits chords; chords on a song are kept and follow lyric edits.
 
