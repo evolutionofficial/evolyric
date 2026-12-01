@@ -3,10 +3,6 @@
   "main": "worker.js",
   "compatibility_date": "2025-10-01",
   "workers_dev": true,
-  "routes": [
-    { "pattern": "evolyric.com", "custom_domain": true },
-    { "pattern": "www.evolyric.com", "custom_domain": true }
-  ],
   "assets": { "directory": "./www", "binding": "ASSETS", "run_worker_first": ["/api/*", "/index.html", "/privacy.html", "/terms.html"] },
   "vars": {
     "SUPABASE_URL": "https://lbebaykxuucpiowrzezf.supabase.co",
