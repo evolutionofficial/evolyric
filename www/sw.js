@@ -1,4 +1,4 @@
-const V='evolyric-app-184',F='evolyric-fonts';
+const V='evolyric-app-185',F='evolyric-fonts';
 const TUTIMG=['g_home','g_add','g_edit2','g_play','g_queue','g_temp','g_prefs','g_gear'].flatMap(n=>['id','en'].map(l=>'man/'+n+'_'+l+'.webp'));
 const SHELL=['./','manifest.webmanifest','config.js','cloud.js','legal.js','import.js','tune.js','tune.css','tutorial.js',...TUTIMG,'vendor/supabase.js','icon-192.png','icon-512.png','apple-touch-icon.png'];
 /* v167: Safari refuses a page the service worker answers with a redirected response ("Response served by service worker has
@@ -20,6 +20,9 @@ self.addEventListener('fetch',e=>{
         fetch(r).then(async x=>{if(x.ok&&x.type==='basic'){x=await clean(x);const y=x.clone();caches.open(V).then(c=>c.put('./',y))}return x})));return}
     if(u.pathname.endsWith('/config.js')){
       /* runtime config: from this version's cache (refreshed by every new service worker), network only if missing */
+      e.respondWith(caches.match(r).then(m=>m||fetch(r).then(x=>{if(x.ok&&x.type==='basic'){const y=x.clone();caches.open(V).then(c=>c.put(r,y))}return x})));return}
+    if(u.pathname.indexOf('/sounds/')>=0){
+      /* tuner chord-chart sounds (about 4.7 MB): saved the first time they are used, then work offline */
       e.respondWith(caches.match(r).then(m=>m||fetch(r).then(x=>{if(x.ok&&x.type==='basic'){const y=x.clone();caches.open(V).then(c=>c.put(r,y))}return x})));return}
     e.respondWith(caches.match(r).then(m=>m?clean(m):fetch(r)));return}
   if(u.hostname==='fonts.googleapis.com'||u.hostname==='fonts.gstatic.com'){

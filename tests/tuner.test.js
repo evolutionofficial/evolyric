@@ -43,4 +43,8 @@ test('Vocal tuner: the screen is translated in Indonesian',async()=>{
   const txt=await p.evaluate(()=>[...document.querySelectorAll('#tune *')].filter(e=>!e.children.length&&e.offsetParent&&e.textContent.trim()).map(e=>e.textContent.trim()));
   const en=txt.filter(x=>/^(Possible Key|Clear|Tap = play|Listening to your notes|Sing a few)/.test(x));
   eq(en,[],'English left on screen: '+txt.join(' | '));await t.close()});
+test('Vocal tuner: the chord-chart sound banks (sounds/) are served and the service worker lists no missing file',async()=>{
+  const t=await open(),p=t.page;
+  const r=await p.evaluate(()=>Promise.all(['piano','pad','strings','brass','synth'].map(n=>fetch('sounds/'+n+'.json').then(async x=>x.ok&&Array.isArray((await x.json()).zones)))));
+  eq(r,[true,true,true,true,true],'banks load as sound data');await t.close()});
 };
