@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#15110e">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="tune.css">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -497,23 +498,6 @@ button.mh{width:100%;text-align:left;border-radius:9px;background:none}button.mh
 /* ===== v75: settings pages (preferences, help, account) ===== */
 #gmenu{position:absolute;z-index:40;right:12px;top:58px;width:min(236px,calc(100vw - 24px));background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.45);transform-origin:top right;animation:pop .14s ease-out}
 #gmenu .mi{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 10px;border-radius:9px}#gmenu .mi:hover,#gmenu .mi:focus-visible{background:var(--ln)}#gmenu .mi svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--mut)}
-/* v183: Vocal tuner page (engine: tune.js, copied from EvoTune) */
-#tunebody{display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 18px 28px}
-.tn{width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
-.tn .tnNote{display:flex;align-items:flex-start;justify-content:center;gap:4px;height:112px;line-height:1;color:var(--fg)}.tn .tnNote b{font-size:104px;font-weight:700;letter-spacing:-2px}.tn .tnNote sup{font-size:30px;font-weight:600;color:var(--mut);margin-top:12px}
-.tn[data-s="listening"] .tnNote,.tn[data-s="idle"] .tnNote{color:var(--mut)}.tn[data-s="held"] .tnNote{opacity:.5}
-.tn .tnConf{height:20px;font-size:15px;color:var(--mut)}
-.tn .tnBar{position:relative;width:100%;height:10px;border-radius:99px;background:var(--card);border:1px solid var(--ln);margin-top:6px}
-.tn .tnBar .z{position:absolute;left:50%;top:-5px;bottom:-5px;width:2px;margin-left:-1px;background:var(--mut);opacity:.6}
-.tn .tnBar u{position:absolute;top:-7px;width:8px;height:22px;margin-left:-4px;border-radius:5px;background:var(--mut);text-decoration:none;left:50%;transition:left .08s linear,background .15s}
-.tn[data-s="tracking"] .tnBar u,.tn[data-s="unsure"] .tnBar u{background:var(--fg)}.tn.ok .tnBar u{background:var(--acc);box-shadow:0 0 12px var(--acc)}.tn[data-s="held"] .tnBar u{opacity:.4}
-.tn .tnEnds{display:flex;justify-content:space-between;width:100%;font-size:12px;color:var(--mut)}
-.tn .tnCt{height:24px;font-size:20px;font-weight:600}.tn.ok .tnCt{color:var(--acc)}
-.tn .tnMsg{min-height:44px;font-size:16px;color:var(--mut);display:flex;align-items:center;justify-content:center}.tn.ok .tnMsg{color:var(--acc);font-weight:600}.tn .tnMsg.err{color:var(--f);cursor:pointer}
-.tn .tnSet{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin-top:8px}
-.tn .tnSet .grp{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:4px 6px}.tn .tnSet button{min-width:40px;min-height:40px;border-radius:9px;font-size:18px;color:var(--fg)}.tn .tnSet button.on{background:var(--acc);color:#15110e}
-.tn .tnSet span{font-size:15px;min-width:76px;text-align:center}
-.tn .tnNote2{font-size:13px;color:var(--mut);max-width:320px}
 #gear svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#gear{margin-right:2px}#gear[aria-expanded=true]{color:var(--acct)}
 .sbody{flex:1;min-height:0;overflow-y:auto;padding:2px 14px 36px;max-width:640px;width:100%;margin:0 auto;overscroll-behavior:contain}
 #helpbody{display:flex;flex-direction:column}#helpbody>*{flex-shrink:0}.hfoot{margin:auto 4px 0;padding-top:30px;text-align:center;font-size:12px;color:var(--mut)}.hfoot button{font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;padding:6px 2px}
@@ -835,10 +819,7 @@ html[data-lite] #dTop{background:rgba(21,17,14,.88)!important}
   <div id="helpbody" class="sbody"></div>
 </section>
 
-<section id="tune" class="v">
-  <div class="hd"><button class="ic" id="tnX" aria-label="Back">‹</button><h1 style="font-size:24px">Vocal tuner</h1></div>
-  <div id="tunebody" class="sbody"></div>
-</section>
+<section id="tune" class="v"></section>
 
 <section id="acct" class="v">
   <div class="hd"><button class="ic" id="acX" aria-label="Back">‹</button><h1 style="font-size:24px">Account Settings</h1></div>
@@ -1331,7 +1312,7 @@ function shareTake(){let d=window.__evoShare||null;try{const v=sessionStorage.ge
 {const st=setInterval(()=>{if(!sharePending())return clearInterval(st);if($('#welcome').classList.contains('on')||!$('#list').classList.contains('on')||document.querySelector('#authbox.on'))return;clearInterval(st);shareTake()},400)}
 
 /* ---------- v75: preferences, help and account settings ---------- */
-const APP_VER='183',APP_REL='1.0'; /* APP_VER = build (cache) number; APP_REL = the version people see */
+const APP_VER='184',APP_REL='1.0'; /* APP_VER = build (cache) number; APP_REL = the version people see */
 const PREF=(()=>{const o={theme:'dark',lang:'en',awake:1,dim:1,aura:1,fscr:1,font:32};try{Object.assign(o,JSON.parse(localStorage.getItem('evo.prefs')||'{}'))}catch(e){}return o})();
 const prefSave=()=>{try{localStorage.setItem('evo.prefs',JSON.stringify(PREF))}catch(e){}};
 const LID=new Set();
@@ -1356,7 +1337,7 @@ function setLitePref(on){PREF.lite=on?1:0;prefSave();applyLite()}
    screens are covered automatically.
    RULE FOR NEW FEATURES: add the new English strings to ID / IDP. Run `node tools/i18n-audit.js` – it lists any
    English text that is still untranslated in Indonesia mode. Musical terms and user content are never translated. */
-const ID={'Vocal tuner':'Tuner vokal','Clear Sections':'Hapus Section','Remove all section labels? The lyrics stay. Undo brings them back.':'Hapus semua label section? Liriknya tetap. Undo bisa mengembalikannya.','No section labels to clear':'Tidak ada label section untuk dihapus','Replace the existing section labels? Undo brings them back.':'Ganti label section yang sudah ada? Undo bisa mengembalikannya.','Replace':'Ganti','No sections recognised':'Tidak ada section yang dikenali','More version':'Lebih banyak','Loading the latest version…':'Memuat versi terbaru…','Versions':'Versi','versions':'versi','Close versions':'Tutup versi','Choose a version':'Pilih versi','Lyrics from LRCLIB':'Lirik dari LRCLIB','Copied the lyrics?':'Sudah copy liriknya?','Copy the lyrics on the Google page, then tap Show lyrics.':'Copy lirik di halaman Google, lalu ketuk Tampilkan lirik.','Show lyrics':'Tampilkan lirik','Not found on LRCLIB':'Tidak ditemukan di LRCLIB','Search Google':'Cari di Google','Paste the lyrics':'Tempel liriknya','Paste the lyrics here':'Tempel lirik di sini','No lyrics copied yet. Copy the lyrics first, then try again.':'Belum ada lirik yang di-copy. Copy liriknya dulu, lalu coba lagi.','You are offline. Lyrics search needs an internet connection.':'Kamu sedang offline. Pencarian lirik butuh koneksi internet.','Save to Library':'Simpan ke Library','Edit in Editor':'Edit di Editor','A song with this title is already in your Library. Save another copy?':'Lagu dengan judul ini sudah ada di Library-mu. Simpan salinan lain?','Clear queue':'Hapus antrean','Tap again':'Ketuk lagi','Search songs':'Cari lagu','Songs you add appear here, in order.':'Lagu yang kamu tambahkan muncul di sini, berurutan.','Select a song first':'Pilih lagu dulu','Open lyrics':'Buka lirik','Done':'Selesai','Back':'Kembali','Setlist':'Setlist','In setlist':'Ada di setlist','Choose a category':'Pilih kategori','Choose where to pick songs from. You can come back and pick from another place; press Set when the setlist is ready.':'Pilih dari mana lagunya diambil. Kamu bisa kembali dan memilih dari tempat lain; tekan Set kalau setlist sudah siap.','Create setlist':'Buat setlist','Your queue is not empty':'Antreanmu belum kosong','Replace the queue':'Ganti antrean','Add to the end':'Tambahkan di akhir','Send category':'Kirim kategori','This category has no songs yet':'Kategori ini belum punya lagu','Received category':'Kategori diterima','Save a copy':'Simpan salinan','Use mine':'Pakai punyaku','Skip':'Lewati','You already have this song':'Kamu sudah punya lagu ini','New':'Baru','Section panel':'Panel section','Hide section panel':'Sembunyikan panel section','Show section panel':'Tampilkan panel section','Song':'Lagu','Voicing':'Suara','Performance':'Penampilan',
+const ID={'Why these keys':'Kenapa nada dasar ini','Chord family chart':'Bagan keluarga akor','Confidence':'Tingkat keyakinan','Vocal tuner':'Tuner vokal','Possible Key':'Kemungkinan nada dasar','Sing a few notes and I will work out which keys are possible.':'Nyanyikan beberapa nada, nanti saya hitung nada dasar apa saja yang mungkin.','Listening to your notes…':'Mendengarkan nada-nadamu…','Why?':'Kenapa?','Tap = play · hold = change chord':'Ketuk = putar · tahan = ganti akor','Why these keys?':'Kenapa nada dasar ini?','Chart sound':'Suara bagan','Chord type':'Jenis akor','Back to the default':'Kembali ke bawaan','You sang':'Kamu menyanyikan','No single key holds every note – closest fits shown':'Tidak ada satu nada dasar yang memuat semua nada – ditampilkan yang paling mendekati','Several keys hold all of them':'Beberapa nada dasar memuat semuanya','Pipe organ, long sustain':'Organ pipa, sustain panjang','pipe organ, long sustain':'organ pipa, sustain panjang','string ensemble':'ansambel string','piano into a soft pad':'piano menjadi pad lembut','brass section':'brass section','square lead, slightly detuned':'lead kotak, sedikit di-detune','major':'mayor','dominant 7':'dominan 7','major 7':'mayor 7','Accidentals':'Tanda kres dan mol','Sharps':'Kres','Flats':'Mol','Custom':'Kustom','choose each':'pilih satu-satu','Reconnecting the microphone…':'Menyambung ulang mikrofon…','Microphone is blocked. Allow it in the browser or iOS Settings, then tap the screen.':'Mikrofon diblokir. Izinkan di browser atau Pengaturan iOS, lalu ketuk layar.','No microphone found. Plug one in, or tap the screen to retry.':'Mikrofon tidak ditemukan. Colokkan satu, atau ketuk layar untuk mencoba lagi.','This browser has no microphone access.':'Browser ini tidak punya akses mikrofon.','The microphone sends no sound. Make sure nothing covers it.':'Mikrofon tidak mengirim suara. Pastikan tidak ada yang menutupinya.','Starting the microphone…':'Memulai mikrofon…','Listening…':'Mendengarkan…','Not sure yet…':'Belum yakin…','Held':'Ditahan','Loading…':'Memuat…','Could not load this sound (offline?)':'Suara ini tidak bisa dimuat (offline?)','Clear Sections':'Hapus Section','Remove all section labels? The lyrics stay. Undo brings them back.':'Hapus semua label section? Liriknya tetap. Undo bisa mengembalikannya.','No section labels to clear':'Tidak ada label section untuk dihapus','Replace the existing section labels? Undo brings them back.':'Ganti label section yang sudah ada? Undo bisa mengembalikannya.','Replace':'Ganti','No sections recognised':'Tidak ada section yang dikenali','More version':'Lebih banyak','Loading the latest version…':'Memuat versi terbaru…','Versions':'Versi','versions':'versi','Close versions':'Tutup versi','Choose a version':'Pilih versi','Lyrics from LRCLIB':'Lirik dari LRCLIB','Copied the lyrics?':'Sudah copy liriknya?','Copy the lyrics on the Google page, then tap Show lyrics.':'Copy lirik di halaman Google, lalu ketuk Tampilkan lirik.','Show lyrics':'Tampilkan lirik','Not found on LRCLIB':'Tidak ditemukan di LRCLIB','Search Google':'Cari di Google','Paste the lyrics':'Tempel liriknya','Paste the lyrics here':'Tempel lirik di sini','No lyrics copied yet. Copy the lyrics first, then try again.':'Belum ada lirik yang di-copy. Copy liriknya dulu, lalu coba lagi.','You are offline. Lyrics search needs an internet connection.':'Kamu sedang offline. Pencarian lirik butuh koneksi internet.','Save to Library':'Simpan ke Library','Edit in Editor':'Edit di Editor','A song with this title is already in your Library. Save another copy?':'Lagu dengan judul ini sudah ada di Library-mu. Simpan salinan lain?','Clear queue':'Hapus antrean','Tap again':'Ketuk lagi','Search songs':'Cari lagu','Songs you add appear here, in order.':'Lagu yang kamu tambahkan muncul di sini, berurutan.','Select a song first':'Pilih lagu dulu','Open lyrics':'Buka lirik','Done':'Selesai','Back':'Kembali','Setlist':'Setlist','In setlist':'Ada di setlist','Choose a category':'Pilih kategori','Choose where to pick songs from. You can come back and pick from another place; press Set when the setlist is ready.':'Pilih dari mana lagunya diambil. Kamu bisa kembali dan memilih dari tempat lain; tekan Set kalau setlist sudah siap.','Create setlist':'Buat setlist','Your queue is not empty':'Antreanmu belum kosong','Replace the queue':'Ganti antrean','Add to the end':'Tambahkan di akhir','Send category':'Kirim kategori','This category has no songs yet':'Kategori ini belum punya lagu','Received category':'Kategori diterima','Save a copy':'Simpan salinan','Use mine':'Pakai punyaku','Skip':'Lewati','You already have this song':'Kamu sudah punya lagu ini','New':'Baru','Section panel':'Panel section','Hide section panel':'Sembunyikan panel section','Show section panel':'Tampilkan panel section','Song':'Lagu','Voicing':'Suara','Performance':'Penampilan',
 'Remove':'Hapus','Orange':'Jingga','Blue':'Biru','Indigo':'Nila','Violet':'Ungu',
 'A lyric teleprompter for live performers.':'Teleprompter lirik untuk musisi panggung.','Continue as guest (Demo)':'Lanjut sebagai tamu (Demo)','Signing you in…':'Sedang memasukkanmu…','Choose a username':'Pilih username','Friends find you by this name. You can change it later in your profile.':'Teman mencarimu lewat nama ini. Kamu bisa mengubahnya nanti di profil.','Continue':'Lanjut','Use a different account':'Pakai akun lain','Something went wrong. Try again.':'Terjadi kesalahan. Coba lagi.',
 '+ Create new category':'+ Buat kategori baru','+ New Category':'+ Kategori Baru','‹ My Categories':'‹ Kategori Saya','⚠ Not saved':'⚠ Belum disimpan',
@@ -1397,6 +1378,9 @@ const ID={'Vocal tuner':'Tuner vokal','Clear Sections':'Hapus Section','Remove a
 '3–20 characters: letters, numbers, . _ and -. Friends find you by this name.':'3–20 karakter: huruf, angka, . _ dan -. Teman mencarimu lewat nama ini.','At least 3 characters':'Minimal 3 karakter','Sing Along':'Sing Along','speed':'kecepatan','e.g. Drums stop here':'mis. Drum berhenti di sini','Intro and Interlude pause the scroll automatically. In the editor you can set Pause here or Keep scrolling for any section.':'Intro dan Interlude menjeda scroll otomatis. Di editor kamu bisa memilih Pause here atau Keep scrolling untuk tiap bagian.'
 };
 const IDP=[
+[/^You sang: (.+)$/,'Kamu menyanyikan: $1'],[/^Only (.+) major holds all of them$/,'Hanya $1 mayor yang memuat semuanya'],[/^Not sure yet\. Sing (.+)$/,'Belum yakin. Nyanyikan $1'],
+[/^almost: (.+) is not in it\. (.*)$/,'hampir: $1 tidak ada di dalamnya. $2'],[/^every note you sang is in it\. (.*)$/,'semua nada yang kamu nyanyikan ada di dalamnya. $1'],
+[/^(.+?)( \+\d+)? is not in (.+) major\. (.*)$/,'$1$2 tidak ada di $3 mayor. $4'],[/^(.+) major = (.*)$/,'$1 mayor = $2'],[/^(.+) · choose the chord type$/,'$1 · pilih jenis akor'],
 [/^(\d+) songs? imported, (\d+) already in your Library$/,'$1 lagu diimpor, $2 sudah ada di Library-mu'],[/^(\d+) songs? imported$/,'$1 lagu diimpor'],
 [/^(\d+) songs? in setlist$/,'$1 lagu di setlist'],[/^(\d+) songs?$/,'$1 lagu'],[/^(\d+) categor(?:y|ies)$/,'$1 kategori'],
 [/^Create \((\d+)\)$/,'Buat ($1)'],
@@ -1435,58 +1419,17 @@ i18nMO.observe(document.body,{childList:true,subtree:true,characterData:true,att
 function setLang(v){PREF.lang=v==='id'?'id':'en';prefSave();idCache.clear();i18nRun();if(typeof prefRender==='function'&&$('#prefs').classList.contains('on'))prefRender()}
 /* for tools/i18n-audit.js: visible text that has no Indonesian version */
 /* text that must stay as is: brand, musical terms, names, numbers, text already written in Indonesian via L() */
-const I18N_KEEP=new Set(['LRCLIB','ColorNote','Apple Notes','Samsung Notes','Google Keep','Simplenote','Evernote','Figtree (Open Font License)','Set','Setlist','Section','About Us','Evolution Digital Studio','Building Digital Solutions for the Music Industry.','Our Vision','Our Mission','Our Ecosystem','Our Philosophy','Technology Should Empower Creativity.','Innovation for Musicians. Technology for Creativity.','Evo','Lyric','EvoLyric','Pro','Home','BPM','Keyboard','Menu','Intro','Verse','Pre-Chorus','Chorus','Interlude','Bridge','Coda','Sing Along','Free Style','Medley','Vocal 1','Vocal 2','Vocal 3','Vocal 4','Vocal 5','Rit','Rall','Custom…','GetSongBPM.com','Contoh Lagu','Instrumental','Outro','Tag','English','Indonesia','Email','Username','Bio','username','Font','Fonts','Demo','Mono','Serif','Control','Alt','Shift','Tab','Enter','Escape','Data tempo lagu oleh','Atkinson Hyperlegible (Braille Institute)','Bricolage Grotesque (Open Font License)']);
+const I18N_KEEP=new Set(['Organ','Strings','Piano + Pad','Brass','Synth','brass section','LRCLIB','ColorNote','Apple Notes','Samsung Notes','Google Keep','Simplenote','Evernote','Figtree (Open Font License)','Set','Setlist','Section','About Us','Evolution Digital Studio','Building Digital Solutions for the Music Industry.','Our Vision','Our Mission','Our Ecosystem','Our Philosophy','Technology Should Empower Creativity.','Innovation for Musicians. Technology for Creativity.','Evo','Lyric','EvoLyric','Pro','Home','BPM','Keyboard','Menu','Intro','Verse','Pre-Chorus','Chorus','Interlude','Bridge','Coda','Sing Along','Free Style','Medley','Vocal 1','Vocal 2','Vocal 3','Vocal 4','Vocal 5','Rit','Rall','Custom…','GetSongBPM.com','Contoh Lagu','Instrumental','Outro','Tag','English','Indonesia','Email','Username','Bio','username','Font','Fonts','Demo','Mono','Serif','Control','Alt','Shift','Tab','Enter','Escape','Data tempo lagu oleh','Atkinson Hyperlegible (Braille Institute)','Bricolage Grotesque (Open Font License)']);
 const i18nKeep=e=>!/[A-Za-z]{3}/.test(e)||I18N_KEEP.has(e)||LID.has(e)||tr(e)!==e||/^#[0-9a-f]{6}$/i.test(e)||/@[\w.-]+/.test(e)||/^Versi \d+$/.test(e)||/^\[/.test(e)||/^(Intro|Verse|Pre-Chorus|Chorus|Interlude|Bridge|Coda|Outro|Male|Female)\b/.test(e)||(user&&(e===user.name||e===user.email));
 window.i18nMissing=()=>{const out=new Set(),w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();){if(i18nSkip(n))continue;const o=I18N_EN.get(n),e=(o?o.e:n.nodeValue).trim();if(i18nKeep(e))continue;if(getComputedStyle(n.parentElement).display!=='none')out.add(e)}
   document.querySelectorAll('[placeholder],[title],[aria-label]').forEach(el=>I18N_ATTR.forEach(a=>{if(!el.hasAttribute(a))return;const M=I18N_EN.get(el),e=((M&&M[a])?M[a].e:el.getAttribute(a)).trim();if(!i18nKeep(e))out.add(a+': '+e)}));return [...out]};
-/* v183 – Vocal tuner page. The engine (microphone, pitch, one calm note) is tune.js, copied from EvoTune; this is only the screen.
-   The microphone is on ONLY while this page is open: show() calls tunerSync on every page change, and leaving the page lets go of it. */
-let TUN=null,tunUI=null;
-const tunCfg=(()=>{let c={a4:440,spell:'sharp'};try{const j=JSON.parse(localStorage.getItem('evo.tuner')||'null');if(j){if(+j.a4>=415&&+j.a4<=466)c.a4=+j.a4;if(j.spell==='flat')c.spell='flat'}}catch(e){}return c})();
-const tunSave=()=>{try{localStorage.setItem('evo.tuner',JSON.stringify(tunCfg))}catch(e){}};
+/* v184 – Vocal tuner page: the whole Vocal screen of EvoTune (tune.js + tune.css, both built from EvoTune: note, cents meter, Possible Key,
+   chord family chart). The microphone is on ONLY while this page is open: show() calls tunerSync on every page change. */
 function tunerOpen(){show('tune')}
-function tunerBuild(){const b=$('#tunebody');b.textContent='';
-  const box=E('div','tn');box.dataset.s='idle';
-  const note=E('div','tnNote'),n=E('b','','–'),o=E('sup','');note.append(n,o);
-  const conf=E('div','tnConf'),bar=E('div','tnBar'),z=E('i','z'),mk=document.createElement('u');bar.append(z,mk);
-  const ends=E('div','tnEnds');ends.append(E('span','',L('Flat','Rendah')),E('span','',L('In tune','Pas')),E('span','',L('Sharp','Tinggi')));
-  const ct=E('div','tnCt'),msg=E('div','tnMsg');msg.setAttribute('aria-live','polite');
-  const set=E('div','tnSet'),g1=E('div','grp'),dn=E('button','','−'),a4=E('span',''),up=E('button','','+');
-  dn.type=up.type=g1.type='button';dn.setAttribute('aria-label',L('Lower A4','Turunkan A4'));up.setAttribute('aria-label',L('Raise A4','Naikkan A4'));g1.append(dn,a4,up);
-  const g2=E('div','grp'),sh=E('button','','♯'),fl=E('button','','♭');sh.type=fl.type='button';sh.setAttribute('aria-label',L('Sharps','Kres'));fl.setAttribute('aria-label',L('Flats','Mol'));g2.append(sh,fl);
-  set.append(g1,g2);
-  const hint=E('div','tnNote2',L('The microphone is only on while this page is open.','Mikrofon hanya aktif selama halaman ini terbuka.'));
-  box.append(note,conf,bar,ends,ct,msg,set,hint);b.append(box);
-  const paint=()=>{a4.textContent='A4 = '+tunCfg.a4+' Hz';sh.classList.toggle('on',tunCfg.spell==='sharp');fl.classList.toggle('on',tunCfg.spell==='flat');sh.setAttribute('aria-pressed',tunCfg.spell==='sharp');fl.setAttribute('aria-pressed',tunCfg.spell==='flat');if(TUN){TUN.a4=tunCfg.a4;TUN.spell=tunCfg.spell}};
-  const step=d=>{tunCfg.a4=clamp(tunCfg.a4+d,415,466);tunSave();paint()};
-  dn.onclick=()=>step(-1);up.onclick=()=>step(1);sh.onclick=()=>{tunCfg.spell='sharp';tunSave();paint()};fl.onclick=()=>{tunCfg.spell='flat';tunSave();paint()};
-  msg.onclick=()=>{if(msg.classList.contains('err')&&TUN)TUN.start()};
-  tunUI={box,n,o,conf,mk,ct,msg,paint,micMsg:null};paint()}
-function tunerMsg(s){return s==='blocked'?L('Microphone is blocked. Allow it in your browser or phone settings, then tap here.','Mikrofon diblokir. Izinkan di pengaturan browser atau ponsel, lalu ketuk di sini.')
-  :s==='nodevice'?L('No microphone found.','Mikrofon tidak ditemukan.')
-  :s==='unsupported'?L('This browser cannot use the microphone.','Browser ini tidak bisa memakai mikrofon.')
-  :s==='silent'?L('The microphone is not giving any sound.','Mikrofon tidak mengeluarkan suara.'):''}
-function tunerPaint(u){const U=tunUI;if(!U||!u)return;
-  U.box.dataset.s=u.state;U.box.classList.toggle('ok',!!u.ok);
-  U.n.textContent=u.name||'–';U.o.textContent=u.name?u.octave:'';
-  U.conf.textContent=u.name&&u.state!=='held'?u.conf+'%':'';
-  U.mk.style.left=(50+clamp(u.cents,-50,50))+'%';
-  const c=Math.round(u.cents);U.ct.textContent=u.name&&u.state!=='held'?(c>0?'+':'')+c+' '+L('cents','sen'):'';
-  U.msg.classList.remove('err');
-  U.msg.textContent=U.micMsg?(U.msg.classList.add('err'),U.micMsg):u.state==='listening'?L('Sing a note…','Nyanyikan sebuah nada…')
-    :u.state==='unsure'?L('Not sure yet…','Belum yakin…'):u.state==='held'?L('Held','Ditahan')
-    :u.ok?L('In tune','Pas'):u.cents<0?L('A little flat. Sing higher.','Agak rendah. Nyanyikan lebih tinggi.'):L('A little sharp. Sing lower.','Agak tinggi. Nyanyikan lebih rendah.')}
-function tunerOn(){
-  if(!tunUI)tunerBuild();tunUI.paint();
-  if(!window.EvoTuneVocal){tunUI.micMsg=tunerMsg('unsupported');tunerPaint({state:'idle',name:'',octave:'',cents:0,conf:0,ok:false});return}
-  if(!TUN)TUN=EvoTuneVocal.create({a4:tunCfg.a4,spell:tunCfg.spell,
-    onUpdate:u=>{if($('#tune').classList.contains('on'))tunerPaint(u)},
-    onMic:s=>{if(!tunUI)return;tunUI.micMsg=tunerMsg(s)||null;if(tunUI.micMsg)tunerPaint({state:'idle',name:'',octave:'',cents:0,conf:0,ok:false})}});
-  tunUI.micMsg=null;tunerPaint({state:'listening',name:'',octave:'',cents:0,conf:0,ok:false});
-  TUN.a4=tunCfg.a4;TUN.spell=tunCfg.spell;TUN.start()}
-function tunerOff(){if(TUN&&TUN.running)TUN.stop()}
-function tunerSync(v){if(v==='tune')tunerOn();else tunerOff()}
-addEventListener('pagehide',tunerOff);
+function tunerSync(v){if(!window.EvoTuneEmbed)return;
+  if(v==='tune'){EvoTuneEmbed.mount({modes:['vocal'],title:L('Vocal tuner','Tuner vokal'),onBack:()=>show('list')});EvoTuneEmbed.start()}
+  else EvoTuneEmbed.stop()}
+addEventListener('pagehide',()=>{if(window.EvoTuneEmbed)EvoTuneEmbed.stop()});
 /* gear menu on Home */
 const gm=$('#gmenu');
 function gmOpen(on){gm.hidden=!on;$('#gear').setAttribute('aria-expanded',on?'true':'false');if(on){if(typeof closeMenu==='function')closeMenu();buildGm();const f=gm.querySelector('.mi');f&&f.focus({preventScroll:true})}}
@@ -1840,7 +1783,7 @@ function docBackup(b){b.className='sbody doc';
     btn(L('Export .txt','Ekspor .txt'),()=>{if(!songs.length)return note(L('No songs to export','Belum ada lagu untuk diekspor'),1);saveFile('evolyric-lyrics-'+ymd()+'.txt',exportText(),'text/plain',()=>note(L(songs.length+' songs exported',songs.length+' lagu diekspor')))}))}
 $('#play').classList.toggle('nodim',!PREF.dim);$('#play').classList.toggle('noaura',!PREF.aura);
 /* back buttons */
-$('#prX').onclick=$('#hpX').onclick=$('#acX').onclick=$('#tnX').onclick=()=>show('list');
+$('#prX').onclick=$('#hpX').onclick=$('#acX').onclick=()=>show('list');
 $('#dcX').onclick=()=>{show(docFrom);if(docFrom==='help')helpRender();else if(docFrom==='acct')acctRender()};
 
 /* ---------- Play ---------- */

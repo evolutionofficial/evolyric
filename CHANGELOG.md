@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## v184 – Vocal tuner: the full Vocal screen of EvoTune
+- The Vocal tuner page is now the complete Vocal screen of EvoTune, not a small copy: the note you sing with the needle or bars meter, **Possible Key** (with *Why?* and *Clear*), the **chord family chart** (Do = …, sound, tap to play), and the sharps/flats and A4 settings. Everything is translated into Indonesian.
+- It is built from EvoTune's own code (`www/tune.js` + `www/tune.css`, made by `tools/build-embed.mjs` in the EvoTune repository), so a fix there is copied over as two files. The same files can later give EvoChord (Chord, Guitar, Bass) and EvoBeat (Drum) their own tuner pages.
+- The microphone is on only while this page is open (checked with a real microphone track: one live track on the page, none after leaving).
+
 ## v183 – Vocal tuner
 - New **Vocal tuner** page, opened from the gear menu on Home. It shows the note you sing (name and octave), a confidence %, and a bar for how many cents flat or sharp you are, with In tune highlighted. A4 (415–466 Hz) and sharps or flats can be set on the page and are remembered on this device.
 - The microphone is on **only while this page is open**. Opening a song, the editor, Home or any other page lets go of it again; the screen is only kept awake while the tuner listens.
