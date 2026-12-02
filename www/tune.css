@@ -184,8 +184,8 @@ html[data-meter=bars] #tune[data-mode=vocal] #tnMeter{aspect-ratio:300/110}
 .dTgL span{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
 .dBtns{display:flex;gap:8px}
 .dBtns button,.lgStep button{width:48px;height:44px;border-radius:12px;border:1px solid var(--ln);background:var(--card);color:var(--fg);font:700 22px/1 inherit}
-.dBtns2{display:flex;gap:8px}
-#tnTgSet,#tnFree,#tnLgRst,#tnKit{background:var(--card);color:var(--fg);border:1px solid var(--ln)}
+.dBtns2{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#tnTgSet,#tnFree,#tnMed,#tnPro,#tnPrX,#tnDRec,#tnLgRst,#tnKit{background:var(--card);color:var(--fg);border:1px solid var(--ln)}
 #tnFree.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
 #tnKit{display:none;max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #tune[data-mode=drum] #tnKit{display:inline-flex;align-items:center}
@@ -246,3 +246,178 @@ html[data-meter=bars] #tune[data-mode=vocal] #tnMeter{aspect-ratio:300/110}
 #tnDEq .hl{border-left:2px solid var(--fg);filter:drop-shadow(0 0 3px #ff9a2e)}
 #tnDEq .eqx{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
 #tnEqTg{position:absolute;bottom:0;transform:translateX(-50%);color:var(--acc);font-weight:600;background:var(--bg);padding:0 4px}
+
+/* drum profile and tone */
+#tnDRec{white-space:pre-line;text-align:center;line-height:1.35;font-size:13px;max-width:100%}
+#tnDRec[hidden]{display:none}
+#tnPrSh{max-height:88%;overflow:auto}
+.prT{display:flex;flex-wrap:wrap;gap:8px}
+.prT button{padding:9px 14px;border-radius:999px;border:1px solid var(--ln);background:var(--bg);color:var(--fg);font:600 14px/1 inherit}
+.prT button.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.prTx{font-size:13px;color:var(--mut);min-height:1.3em}
+.prRow{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);margin-bottom:8px}
+.prH{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.prH b{font-size:15px}
+.prO{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.prC{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.prSz{display:flex;align-items:center;gap:8px}
+.prSz button{width:40px;height:38px;border-radius:10px;border:1px solid var(--ln);background:var(--card);color:var(--fg);font:700 20px/1 inherit}
+.prSz b{min-width:2.4em;text-align:center;font-size:16px}
+.prHd{padding:9px 12px;border-radius:10px;border:1px solid var(--ln);background:var(--card);color:var(--fg);font:600 13px/1 inherit}
+.prL{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.prRs{margin-left:8px;border:0;background:none;color:var(--acc);font:600 12px/1 inherit;text-decoration:underline}
+.prNote{font-size:12px;color:var(--mut);line-height:1.4}
+#tnPrGo:disabled{opacity:.45}
+
+/* RTA mode: 28 third-octave bars with peak-hold marks */
+#tnRta{display:none;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:440px}
+#tune[data-mode=rta] #tnRta{display:flex}
+#tune[data-mode=rta] #tnBody>:not(#tnRta):not(#tnMsg){display:none!important}
+#tnRtaPk{display:flex;align-items:baseline;justify-content:center;gap:10px;min-height:44px}
+#tnRtaPk small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+#tnRtaF{font-size:34px;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+#tnRtaN{font-size:16px;color:var(--mut);font-variant-numeric:tabular-nums}
+#tnRtaBox{position:relative;width:min(94vw,420px);height:220px}
+#tnRtaCv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#tnRtaX{position:relative;width:min(94vw,420px);height:16px;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+#tnRtaX span{position:absolute;top:0;transform:translateX(-50%)}
+#tnRtaFz,#tnRtaRs,#tnRtaRef,#tnRtaSnap{background:var(--card);color:var(--fg);border:1px solid var(--ln)}
+#tnRtaRef.on{background:#5ad1ff;color:#06222e;border-color:#5ad1ff}
+#tnRta[data-v=sg] #tnRtaX,#tnRta[data-v=curve] #tnRtaX{display:none}
+#tnRta:not([data-v=bars]) #tnRtaSeg{display:none}
+#tnRta[data-v=sg] #tnRtaRs,#tnRta[data-v=sg] #tnRtaRef{display:none}
+#tnRtaView button{padding-left:10px;padding-right:10px}
+#tnRtaFz.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+#tnRtaHint{font-size:12px;color:var(--mut);text-align:center;max-width:34ch;line-height:1.4}
+
+/* dB SPL mode */
+#tnSpl{display:none;flex-direction:column;align-items:center;gap:10px;width:100%;max-width:440px}
+#tune[data-mode=spl] #tnSpl{display:flex}
+#tune[data-mode=spl] #tnBody>:not(#tnSpl):not(#tnMsg){display:none!important}
+#tnSplTop{display:flex;align-items:baseline;gap:8px}
+#tnSplDb{font-size:min(26vw,104px,13dvh);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--fg);transition:color .2s}
+#tnSplU{font-size:20px;color:var(--mut)}
+#tnSplSub{display:flex;gap:12px;font-size:12px;color:var(--mut);letter-spacing:.04em}
+#tnSplCal.on{color:#7ddc8a}
+#tnSplBar{position:relative;width:min(94vw,420px);height:14px;border-radius:7px;background:linear-gradient(90deg,#7ddc8a 0%,#7ddc8a 40%,#ffc83d 55%,#ff9a2e 70%,#ff5a4d 100%);opacity:.9;overflow:hidden}
+#tnSplBar i{position:absolute;top:0;bottom:0;right:0;left:0;background:rgba(20,16,12,.82);transform-origin:right;transform:scaleX(1)}
+#tnSplBar u{position:absolute;top:0;bottom:0;width:2px;background:var(--fg);text-decoration:none;left:0}
+#tnSplCv{width:min(94vw,420px);height:92px;display:block;border-radius:10px;background:rgba(240,160,75,.06)}
+#tnSplStats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(94vw,420px)}
+#tnSplStats div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:12px;border:1px solid var(--ln);background:var(--card)}
+#tnSplStats small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+#tnSplStats b{font-size:18px;font-variant-numeric:tabular-nums}
+#tnSplWarn{min-height:1.3em;font-size:13px;color:#ff9a8a;text-align:center}
+#tnSplRs,#tnSplCb,#tnSplDef{background:var(--card);color:var(--fg);border:1px solid var(--ln)}
+.splCb{display:flex;align-items:center;justify-content:center;gap:16px}
+.splCb button{width:56px;height:48px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--fg);font:700 24px/1 inherit}
+.splCb b{min-width:3.6em;text-align:center;font-size:30px;font-variant-numeric:tabular-nums}
+
+.mtSw{align-self:center}
+#tnRta[data-v=sg] #tnRtaBox{height:300px}
+#tnSpl[data-meter=vu] #tnSplTop,#tnSpl[data-meter=vu] #tnSplSub,#tnSpl[data-meter=vu] #tnSplBar,#tnSpl[data-meter=vu] #tnSplCv,#tnSpl[data-meter=vu] #tnSplStats,#tnSpl[data-meter=vu] .dBtns2:has(#tnSplW),#tnSpl[data-meter=vu] #tnSplCb{display:none}
+#tnSpl:not([data-meter=vu]) #tnSplVu{display:none}
+#tnSplVu{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+#tnVuBox{position:relative;width:min(94vw,420px);height:min(60vw,250px)}
+#tnVuCv{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:14px}
+#tnVuRead{display:flex;align-items:baseline;gap:8px;min-height:44px}
+#tnVuN{font-size:40px;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+#tnVuRead span{font-size:18px;color:var(--mut)}
+#tnVuRead small{font-size:12px;color:var(--mut);margin-left:8px;font-variant-numeric:tabular-nums}
+#tnVuHint{font-size:12px;color:var(--mut);text-align:center;max-width:34ch;line-height:1.4}
+
+/* ---- Phone held sideways. Only here: portrait keeps the layout above, and turning the phone back restores it by itself (the browser re-reads these rules).
+   The header and the modes share one row, the body becomes two columns (what you read on the left or right, what you press on the other side). ---- */
+@media (orientation:landscape) and (max-height:520px){
+  #tune.on{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+  #tune>.hd{grid-area:1/1;min-height:0;padding:4px 10px}
+  #tune>.hd .wm .by{display:none}
+  #tune>.hd .wm span{font-size:22px}
+  #tune>.hd #tnLib{display:none}
+  #tnModes{grid-area:1/2;padding:6px 10px 6px 0;align-self:center}
+  #tnModes button{padding:7px 12px;font-size:13px}
+  #tnBody{grid-area:2/1/3/3;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:min-content;align-content:center;align-content:safe center;align-items:center;justify-items:center;column-gap:22px;row-gap:4px;padding:0 14px 4px}
+  #tnBody::before,#tnBody::after{display:none}
+  #tnBody>*{grid-column:1/-1;min-width:0}
+  #tnBar{grid-area:3/1/4/3;padding:4px 14px calc(4px + env(safe-area-inset-bottom));gap:6px 8px}
+  #tnBar button,#tnBar select{min-height:0;height:auto;padding-top:7px;padding-bottom:7px;line-height:1.1;font-size:14px}
+  #tnMsg,#tnDbg{grid-column:1/-1}
+  /* chromatic, guitar, bass, vocal: the note on the left, the meter on the right */
+  #tnNote{grid-column:1;grid-row:1;justify-self:center}
+  #tnConf{grid-column:1;grid-row:2}
+  #tnHz{grid-column:1;grid-row:2}
+  #tnCents{grid-column:1;grid-row:3}
+  #tnMeter{grid-column:2;grid-row:1/span 3;width:min(44vw,330px);margin:0;justify-self:start}
+  #tnName{font-size:min(24vw,110px,30dvh)}
+  #tnOct{font-size:min(7vw,32px)}
+  #tnStr{grid-column:1/-1;grid-row:4;gap:6px}
+  #tnStr button{padding:7px 6px}
+  #tnStrHint{grid-column:1/-1;grid-row:5;margin-top:0}
+  #tune[data-mode=vocal] #tnName{font-size:min(18vw,80px,22dvh)}
+  #tune[data-mode=vocal] #tnConf{grid-column:1;grid-row:2;font-size:34px}
+  #tune[data-mode=vocal] #tnMeter{grid-column:1;grid-row:3;width:min(36vw,220px)}
+  #tune[data-mode=vocal] #tnDo{grid-column:2;grid-row:1/span 2;margin:0}
+  #tune[data-mode=vocal] #tnPiano{grid-column:2;grid-row:3;max-width:none;width:100%;gap:4px;margin:0}
+  #tnDoChips{min-height:40px}#tnDoChips button{padding:5px 12px;font-size:20px}
+  #tnPiano .k{height:32px;font-size:14px}#tnPiano .pWhite .k{height:38px}
+  /* chord: the name on the left, readings on the right */
+  #tnChord{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;justify-items:center;column-gap:22px;row-gap:4px}
+  #tune[data-mode=chord] #tnChord{display:grid}
+  #tnCh{grid-column:1;grid-row:1/span 3;font-size:min(24vw,120px,34dvh)}
+  #tnChSub,#tnChSug,#tnChCand,#tnKeyH,#tnKey{grid-column:2}
+  #tnKeyH{margin-top:2px}
+  /* drum: the kit as big as the height allows */
+  #tnKitPick{flex-direction:row;flex-wrap:wrap;justify-content:center;max-width:none;gap:6px 14px}
+  #tnKitImg{width:auto;height:calc(100dvh - 140px);aspect-ratio:786/556;max-width:none}
+  #tnKitImg img{width:100%;height:100%;max-width:none;max-height:none}
+  #tnDrumTop,#tnDrumTg,#tnLugs{max-width:none}
+  #tune[data-mode=drum][data-dscreen=drum] #tnDrumTop{grid-column:1;grid-row:1/span 4}
+  #tune[data-mode=drum][data-dscreen=drum] #tnDrumTg{grid-column:2;grid-row:1/span 4}
+  #tune[data-mode=drum][data-view=lugs] #tnLugs{grid-column:1/-1}
+  /* spectrum: the picture takes most of the width, the controls stand beside it */
+  #tune[data-mode=rta] #tnRta{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);grid-auto-rows:min-content;align-content:center;align-content:safe center;align-items:center;justify-items:stretch;column-gap:14px;row-gap:5px;max-width:none}
+  #tnRta>*{grid-column:2;min-width:0}
+  #tnRta>.mtSw{grid-row:1}
+  #tnRtaPk{grid-row:2;justify-self:center;transform:scale(.8);transform-origin:center;margin:-4px 0}
+  #tnRtaView{grid-row:3}#tnRtaSeg{grid-row:4}#tnRtaSp{grid-row:5}
+  #tnRta>.dBtns2:nth-of-type(1){grid-row:6}
+  #tnRta>.dBtns2:nth-of-type(2){grid-row:7}
+  #tnRta .dSeg,#tnSpl .dSeg{padding:2px}
+  #tnRta .dSeg button{padding:5px 8px;font-size:13px}
+  #tnRtaPk{display:flex;align-items:baseline;gap:8px;flex-wrap:nowrap;white-space:nowrap}#tnRtaPk b{font-size:24px}#tnRtaPk span{font-size:12px}#tnRtaPk small{font-size:10px}
+  #tnRta .dBtns2 .pill,#tnSpl .dBtns2 .pill{padding:6px 12px;min-height:0;height:auto;font-size:12px;line-height:1.1}
+  #tnRta .dBtns2{gap:6px}
+  #tnRtaBox,#tnRta[data-v=sg] #tnRtaBox{grid-column:1;grid-row:1/span 7;width:100%;height:calc(100dvh - 160px)}
+  #tnRtaX{grid-column:1;grid-row:8;height:16px}
+  #tnRtaHint{display:none}
+  /* level: the number on the left, the details on the right */
+  #tune[data-mode=spl] #tnSpl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:min-content;align-content:center;align-content:safe center;align-items:center;justify-items:center;column-gap:22px;row-gap:5px;max-width:none}
+  #tnSpl>*{grid-column:2;min-width:0}
+  #tnSplMt{grid-row:1}
+  #tnSpl>.mtSw{grid-row:2}
+  #tnSplTop{grid-column:1;grid-row:1/span 2}
+  #tnSplSub{grid-column:1;grid-row:3}
+  #tnSplBar{grid-column:1;grid-row:4;width:100%}
+  #tnSplCv{grid-column:1;grid-row:5;width:100%;height:60px}
+  #tnSplStats{grid-row:3;width:100%}
+  #tnSplWarn{grid-row:4;min-height:0;font-size:12px}
+  #tnSpl .dSeg button,#tnSpl .dBtns2 button{padding:6px 10px;font-size:13px}
+  #tnSplStats div{padding:4px}#tnSplStats b{font-size:16px}
+  #tnSpl>.dBtns2{grid-row:5}#tnSpl>.dBtns2+.dBtns2{grid-row:6}
+  #tnSplDb{font-size:min(20vw,92px,24dvh)}
+  #tnSpl[data-meter=vu] #tnSplVu{display:contents}
+  #tnSpl[data-meter=vu] #tnVuBox{grid-column:1;grid-row:1/span 6;width:100%;height:min(46dvh,300px)}
+  #tnVuRead{grid-column:2;grid-row:3}
+  #tnVuRef{grid-column:2;grid-row:4}
+  #tnVuHint{grid-column:2;grid-row:5}
+}
+/* the smallest phones held sideways (375 px high and under): a little tighter again */
+@media (orientation:landscape) and (max-height:400px){
+  #tnStrHint,#tnDoS{display:none}
+  #tnName{font-size:min(22vw,96px,26dvh)}
+  #tune[data-mode=vocal] #tnName{font-size:min(16vw,70px,20dvh)}
+  #tune[data-mode=vocal] #tnConf{font-size:28px}
+  #tnPiano .k{height:28px}#tnPiano .pWhite .k{height:34px}
+  #tnRta .dSeg button{padding:4px 8px}
+  #tnRtaBox,#tnRta[data-v=sg] #tnRtaBox{height:calc(100dvh - 150px)}
+}
