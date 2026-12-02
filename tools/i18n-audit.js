@@ -3,7 +3,7 @@
    Add every string it prints to ID (exact text) or IDP (text with a name/number) in www/index.html, then run again.
    The list must be empty before a release. */
 const {chromium}=require('playwright'),path=require('path');
-(async()=>{const b=await chromium.launch(),ctx=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true}),p=await ctx.newPage(),err=[];
+(async()=>{const b=await chromium.launch(process.env.PW_EXE?{executablePath:process.env.PW_EXE}:{}),ctx=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true}),p=await ctx.newPage(),err=[];
 p.on('pageerror',e=>err.push(e.message));
 await p.addInitScript(()=>localStorage.setItem('evo.tour','1'));
 await p.addInitScript(()=>localStorage.setItem('evo.prefs',JSON.stringify({theme:'light',lang:'id',awake:1,dim:1,font:32})));
