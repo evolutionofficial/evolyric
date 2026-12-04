@@ -99,10 +99,10 @@ class EvoSync extends EventTarget {
   beatAt(serverMs, st = this.state) { return st.anchorBeat + (serverMs - st.anchorAt) / this.beatMs(st); }
 
   // ---------- Sesi ----------
-  async host(name = null) {
+  async host(name = null, bandId = null) {
     await this.leave();
     const { data, error } = await this.sb.from('sync_sessions')
-      .insert({ app: this.app, name, state: DEFAULT_STATE })
+      .insert({ app: this.app, name, state: DEFAULT_STATE, band_id: bandId })
       .select('id, join_code, host, state').single();
     if (error) throw error;
     this.session = { id: data.id, code: data.join_code, host: data.host, hostName: 'Kamu', isHost: true };
@@ -114,13 +114,22 @@ class EvoSync extends EventTarget {
   }
 
   async join(code) {
-    await this.leave();
     const clean = String(code).trim().toUpperCase().replace(/^.*[?&]JOIN=/, '').replace(/[^A-Z0-9]/g, '');
-    const { data, error } = await this.sb.rpc('sync_join', { p_code: clean, p_app: this.app });
+    return this._enter(() => this.sb.rpc('sync_join', { p_code: clean, p_app: this.app }), clean);
+  }
+
+  // Gabung otomatis ke sesi band (tanpa scan). sessionId dari activeBandSession().
+  async joinBandSession(sessionId) {
+    return this._enter(() => this.sb.rpc('sync_join_band', { p_session: sessionId, p_app: this.app }), null);
+  }
+
+  async _enter(call, code) {
+    await this.leave();
+    const { data, error } = await call();
     if (error) throw new Error(evsFriendlyError(error.message));
     const row = Array.isArray(data) ? data[0] : data;
     const me = (await this.sb.auth.getUser()).data.user;
-    this.session = { id: row.session_id, code: clean, host: row.host, hostName: row.host_name, isHost: row.host === me?.id };
+    this.session = { id: row.session_id, code, host: row.host, hostName: row.host_name, isHost: row.host === me?.id };
     this.state = { ...DEFAULT_STATE, ...(row.state || {}) };
     await this._subscribe();
     this._emit('session', this.session);
@@ -128,6 +137,76 @@ class EvoSync extends EventTarget {
     // minta state terbaru dari host (kalau host lagi online)
     this.channel?.send({ type: 'broadcast', event: 'hello', payload: {} });
     return this.session;
+  }
+
+  // ---------- Band ----------
+  // Akun penguji (selama EvoSync masih uji coba). Dipakai app untuk menyembunyikan tombol bagi akun lain.
+  async isTester() {
+    try { const { data, error } = await this.sb.rpc('sync_is_tester'); return !error && data === true; } catch { return false; }
+  }
+
+  async myBands() {
+    const { data, error } = await this.sb.rpc('sync_my_bands');
+    if (error) throw new Error(evsFriendlyError(error.message));
+    return data || [];
+  }
+
+  async createBand(name) {
+    const { data, error } = await this.sb.from('sync_bands').insert({ name: String(name).trim() }).select('id').single();
+    if (error) throw new Error(evsFriendlyError(error.message));
+    return data.id;
+  }
+
+  async renameBand(bandId, name) {
+    const { error } = await this.sb.from('sync_bands').update({ name: String(name).trim() }).eq('id', bandId);
+    if (error) throw new Error(evsFriendlyError(error.message));
+  }
+
+  async deleteBand(bandId) {
+    const { error } = await this.sb.from('sync_bands').delete().eq('id', bandId);
+    if (error) throw new Error(evsFriendlyError(error.message));
+  }
+
+  async addBandMember(bandId, userId) {
+    const { error } = await this.sb.rpc('sync_band_add', { p_band: bandId, p_user: userId });
+    if (error) throw new Error(evsFriendlyError(error.message));
+  }
+
+  // keluarkan anggota (MD) atau keluar sendiri (userId = id sendiri)
+  async removeBandMember(bandId, userId) {
+    const { error } = await this.sb.from('sync_band_members').delete().eq('band_id', bandId).eq('user_id', userId);
+    if (error) throw new Error(evsFriendlyError(error.message));
+  }
+
+  // Sesi band yang sedang jalan untuk saya (null kalau tidak ada)
+  async activeBandSession() {
+    const { data, error } = await this.sb.rpc('sync_active_for_me');
+    if (error) return null;
+    return (data && data[0]) || null;
+  }
+
+  // Pantau sesi band dan gabung otomatis. onJoin(session) dipanggil setelah tersambung.
+  // Cek tiap pollMs dan saat app kembali terlihat. Tidak melakukan apa-apa kalau sudah ada sesi.
+  watchBands({ pollMs = 8000, onJoin, onError } = {}) {
+    this.unwatchBands();
+    const tick = async () => {
+      if (this._watchBusy || this.session || document.visibilityState === 'hidden') return;
+      this._watchBusy = true;
+      try {
+        const a = await this.activeBandSession();
+        if (a && !this.session) { await this.joinBandSession(a.session_id); onJoin && onJoin(this.session, a); }
+      } catch (e) { onError && onError(e); } finally { this._watchBusy = false; }
+    };
+    this._watchVis = () => { if (document.visibilityState === 'visible') tick(); };
+    document.addEventListener('visibilitychange', this._watchVis);
+    this._watchTimer = setInterval(tick, pollMs);
+    tick();
+  }
+
+  unwatchBands() {
+    clearInterval(this._watchTimer); this._watchTimer = null;
+    if (this._watchVis) document.removeEventListener('visibilitychange', this._watchVis);
+    this._watchVis = null;
   }
 
   async leave() {
@@ -219,6 +298,11 @@ function evsFriendlyError(msg) {
   if (msg.includes('not_friends')) return 'Kamu belum berteman dengan host. Tambahkan teman dulu di EvoLyric.';
   if (msg.includes('session_not_found')) return 'Sesi nggak ketemu atau sudah berakhir.';
   if (msg.includes('not_signed_in')) return 'Login dulu ya.';
+  if (msg.includes('band_full')) return 'Band sudah penuh untuk paket kamu.';
+  if (msg.includes('band_not_found')) return 'Band nggak ketemu.';
+  if (msg.includes('not_in_band')) return 'Kamu bukan anggota band ini.';
+  if (msg.includes('cannot_add_self')) return 'Kamu sudah otomatis jadi MD band ini.';
+  if (msg.includes('uji coba')) return 'EvoSync masih uji coba, khusus akun undangan.';
   return msg;
 }
 window.EvoSync=EvoSync;})();

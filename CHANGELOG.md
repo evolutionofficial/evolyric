@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## v193 – EvoSync bands: join without scanning
+- If you are a member of a band whose MD (host) starts a session in EvoBeat, EvoLyric connects by itself when you open it: same song, section highlight, pill with Leave. No QR needed. Only for invited test accounts for now; other accounts do nothing and make no extra requests beyond one check after sign-in. Leave stops auto-joining until the app is reopened.
+
 ## v192 – Follow EvoBeat (EvoSync)
 - Opening the link or QR from EvoBeat (`evolyric.com/?join=CODE`) joins the drummer's EvoSync session. Only friends of the host can join.
 - While following: the same song opens by itself (matched by title, then artist), EvoLyric's own auto-scroll and Intro/Interlude pause are off, and the section EvoBeat is playing is highlighted. It moves to the next section exactly when that section's first bar sounds in EvoBeat, using the host's section schedule on a shared server clock, so internet delay does not shift it. A pill at the top shows the section and bar, with Leave.
