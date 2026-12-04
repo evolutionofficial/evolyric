@@ -1,5 +1,7 @@
-/* EvoSync follower: EvoLyric ikut EvoBeat (host). Tidak aktif sama sekali sampai pengguna membuka link/QR
-   evolyric.com/?join=KODE dari EvoBeat. Setelah ikut:
+/* EvoSync follower: EvoLyric ikut EvoBeat (host). Dua jalur masuk:
+   1) link/QR evolyric.com/?join=KODE dari EvoBeat;
+   2) band: akun penguji yang jadi anggota band otomatis tersambung saat MD memulai sesi band (tanpa scan).
+   Akun non-penguji tidak melakukan apa-apa (satu cek sync_is_tester setelah login). Setelah ikut:
    - lagu yang sama dibuka otomatis (dicocokkan lewat judul, lalu artis);
    - auto-scroll dan jeda Intro/Interlude EvoLyric dimatikan: posisi mengikuti host;
    - section yang sedang dimainkan EvoBeat di-highlight dan pindah tepat saat bar pertamanya terdengar,
@@ -11,13 +13,13 @@ const KEY='evosync.join';
 try{Object.assign(ID,{
  'Following EvoBeat':'Ikut EvoBeat','Waiting for the host':'Menunggu host','Count-in':'Hitungan awal','Leave':'Keluar',
  'Sign in to follow EvoBeat':'Masuk dulu untuk ikut EvoBeat','Joined the EvoBeat session':'Ikut sesi EvoBeat',
- 'You left the EvoBeat session':'Kamu keluar dari sesi EvoBeat','This song is not in your library':'Lagu ini belum ada di library kamu',
+ 'You left the EvoBeat session':'Kamu keluar dari sesi EvoBeat','Joined the band session':'Tersambung ke sesi band','This song is not in your library':'Lagu ini belum ada di library kamu',
  'bar':'bar'})}catch(e){}
 
 const u=new URL(location.href),code=u.searchParams.get('join');
 if(code){try{sessionStorage.setItem(KEY,code)}catch(e){}u.searchParams.delete('join');history.replaceState(history.state,'',u.pathname+(u.search||'')+u.hash)}
 let pending=null;try{pending=sessionStorage.getItem(KEY)}catch(e){}
-if(!pending)return; // fitur tidur: tanpa kode join, EvoLyric berjalan seperti biasa
+const bandMode=!pending; // tanpa kode join: hanya pantau band (khusus akun penguji); selain itu EvoLyric berjalan seperti biasa
 
 let sync=null,pill=null,lastEl=null,songKey='',missKey='',raf=0,lastLab=null;
 const norm=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
@@ -25,8 +27,16 @@ const base=x=>norm(x).replace(/\s*\d+$/,'').trim();
 
 async function boot(){
  for(let i=0;i<120;i++){ // tunggu klien Supabase EvoLyric siap (maks ±60 dtk)
-  if(typeof sb!=='undefined'&&sb){const s=(await sb.auth.getSession()).data.session;if(s)return join();if(i===8)note('Sign in to follow EvoBeat',1)}
+  if(typeof sb!=='undefined'&&sb&&sb.auth&&typeof sb.auth.getSession==='function'){const s=(await sb.auth.getSession()).data.session;if(s)return bandMode?watch():join();if(i===8&&!bandMode)note('Sign in to follow EvoBeat',1)}
   await new Promise(r=>setTimeout(r,500))}}
+async function watch(){
+ try{
+  sync=new EvoSync(sb,{app:'evolyric',timeUrl:TIME_URL});
+  if(!await sync.isTester()){sync=null;return}
+  await sync.syncClock();sync.startClockLoop();
+  sync.watchBands({onJoin:()=>{sync.addEventListener('state',onState);lastEl=null;songKey='';missKey='';
+   makePill();onState();note('Joined the band session');cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}});
+ }catch(e){sync=null}}
 async function join(){
  try{
   sync=new EvoSync(sb,{app:'evolyric',timeUrl:TIME_URL});
@@ -84,7 +94,7 @@ function makePill(){
  pill.querySelector('.evs-x').onclick=leave;document.body.append(pill)}
 function setPill(name,label,num){if(!pill)return;pill.querySelector('.evs-s').textContent=name||'';
  if(lastLab!==(label||'')){lastLab=label||'';pill.querySelector('.evs-b').textContent=lastLab}pill.querySelector('.evs-n').textContent=num||''}
-async function leave(){cancelAnimationFrame(raf);try{await sync.leave()}catch(e){}sync=null;pill&&pill.remove();pill=null;
+async function leave(){cancelAnimationFrame(raf);try{sync.unwatchBands&&sync.unwatchBands();await sync.leave()}catch(e){}sync=null;pill&&pill.remove();pill=null;
  const t=$('#txt');if(t){t.classList.remove('evs-follow');t.querySelectorAll('.evs-act').forEach(x=>x.classList.remove('evs-act'))}
  note('You left the EvoBeat session')}
 

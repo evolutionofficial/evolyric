@@ -6,6 +6,21 @@ window.EvoSync=class extends EventTarget{constructor(){super();this.offset=0;thi
  async join(c){window.__fs.code=c;this.session={id:'x',code:c,isHost:false};return this.session}
  async leave(){this.session=null}};`;
 module.exports=({test,assert,eq,open})=>{
+  test('EvoSync band: anggota penguji tersambung otomatis tanpa kode; non-penguji tidak',async()=>{
+    for(const tester of [true,false]){
+      const {page,errors,close}=await open();
+      await page.route('**/vendor/evosync.js',r=>r.fulfill({contentType:'text/javascript',body:FAKE+`
+        window.__fs.tester=${tester};window.__fs.watched=0;
+        EvoSync.prototype.isTester=async function(){return window.__fs.tester};
+        EvoSync.prototype.unwatchBands=function(){};
+        EvoSync.prototype.watchBands=function(o){window.__fs.watched++;this.session={id:'b',code:null,isHost:false};o.onJoin(this.session,{})};`}));
+      await page.reload();await page.waitForTimeout(300);
+      await page.evaluate(()=>{sb.auth.getSession=async()=>({data:{session:{access_token:'t'}}})});
+      await page.waitForTimeout(1500);
+      eq(await page.evaluate(()=>window.__fs.watched),tester?1:0,tester?'tester watches bands':'non-tester never watches');
+      eq(!!await page.$('#evs-pill'),tester,tester?'pill shown after auto-join':'no pill for non-tester');
+      eq(errors,[],'no JS errors');await close()}});
+
   test('EvoSync follow: tidur tanpa kode join (tidak ada pill)',async()=>{
     const {page,errors,close}=await open();
     eq(await page.$('#evs-pill'),null,'no pill without a join code');eq(errors,[],'no JS errors');await close()});
