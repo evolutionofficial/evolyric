@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## v192 – Follow EvoBeat (EvoSync)
+- Opening the link or QR from EvoBeat (`evolyric.com/?join=CODE`) joins the drummer's EvoSync session. Only friends of the host can join.
+- While following: the same song opens by itself (matched by title, then artist), EvoLyric's own auto-scroll and Intro/Interlude pause are off, and the section EvoBeat is playing is highlighted. It moves to the next section exactly when that section's first bar sounds in EvoBeat, using the host's section schedule on a shared server clock, so internet delay does not shift it. A pill at the top shows the section and bar, with Leave.
+- Without a join link nothing changes: the feature stays asleep (`www/evosync-follow.js`, core in `www/vendor/evosync.js` from the EvoSync repository).
+
 ## v184 – Vocal tuner: the full Vocal screen of EvoTune
 - The Vocal tuner page is now the complete Vocal screen of EvoTune, not a small copy: the note you sing with the needle or bars meter, **Possible Key** (with *Why?* and *Clear*), the **chord family chart** (Do = …, sound, tap to play), and the sharps/flats and A4 settings. Everything is translated into Indonesian.
 - It is built from EvoTune's own code (`www/tune.js` + `www/tune.css`, made by `tools/build-embed.mjs` in the EvoTune repository), so a fix there is copied over as two files. The same files can later give EvoChord (Chord, Guitar, Bass) and EvoBeat (Drum) their own tuner pages.
