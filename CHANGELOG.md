@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## v194 – Open a song in the editor from EvoList
+- `evolyric.com/?evedit=<id>&evt=<title>&eva=<artist>` (used by the Edit in EvoLyric button in EvoList) opens the editor on that song once it is in your library. It waits up to 25 s for a song that is still syncing from your account, matches by id first and then by title + artist, and only opens the editor (it never changes or creates songs). If the song is not found it says so.
+
 ## v193 – EvoSync bands: join without scanning
 - If you are a member of a band whose MD (host) starts a session in EvoBeat, EvoLyric connects by itself when you open it: same song, section highlight, pill with Leave. No QR needed. Only for invited test accounts for now; other accounts do nothing and make no extra requests beyond one check after sign-in. Leave stops auto-joining until the app is reopened.
 

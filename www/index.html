@@ -1305,6 +1305,24 @@ const SHK='evo.share';
 (()=>{let q;try{q=new URLSearchParams(location.search)}catch(e){return}if(!q.has('text')&&!q.has('title')&&!q.has('url'))return;
   const d={title:q.get('title')||'',text:q.get('text')||'',url:q.get('url')||''};try{sessionStorage.setItem(SHK,JSON.stringify(d))}catch(e){window.__evoShare=d}
   try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}})();
+/* v194: deep link from EvoList. evolyric.com/?evedit=<song id>&evt=<title>&eva=<artist> opens the editor on that song as soon as it is in the library
+   (a song just sent from EvoList may still be syncing from the account, so it is looked for for about 25 s). Only ever opens the editor; it never changes or creates anything. */
+const EVK='evo.edit';
+(()=>{let q;try{q=new URLSearchParams(location.search)}catch(e){return}if(!q.has('evedit')&&!q.has('evt'))return;
+  const d={id:(q.get('evedit')||'').slice(0,80),t:(q.get('evt')||'').slice(0,200),a:(q.get('eva')||'').slice(0,200),at:Date.now()};
+  try{sessionStorage.setItem(EVK,JSON.stringify(d))}catch(e){window.__evoEdit=d}
+  try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}})();
+function evEditTake(){let d=window.__evoEdit||null;try{const v=sessionStorage.getItem(EVK);if(v)d=JSON.parse(v)}catch(e){}return d}
+function evEditClear(){window.__evoEdit=null;try{sessionStorage.removeItem(EVK)}catch(e){}}
+const evNrm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+function evEditTry(){
+  const d=evEditTake();if(!d)return true;
+  const listOn=$('#list')&&$('#list').classList.contains('on');
+  const s=songs.find(x=>d.id&&x.id===d.id)||(d.t?songs.find(x=>evNrm(x.title)===evNrm(d.t)&&(!d.a||evNrm(x.artist)===evNrm(d.a))):null);
+  if(s&&listOn&&!ed){evEditClear();openEdit(s);return true}
+  if(Date.now()-d.at>25000){evEditClear();if(!s)note(L('That song is not in your library yet. Sign in with the same account and find it in the list.','Lagu itu belum ada di Library-mu. Masuk dengan akun yang sama lalu cari di daftar.'));return true}
+  return false}
+(()=>{if(!evEditTake())return;const t=setInterval(()=>{try{if(evEditTry())clearInterval(t)}catch(e){clearInterval(t)}},700)})();
 function sharePending(){try{if(sessionStorage.getItem(SHK))return true}catch(e){}return !!window.__evoShare}
 function shareTake(){let d=window.__evoShare||null;try{const v=sessionStorage.getItem(SHK);if(v)d=JSON.parse(v);sessionStorage.removeItem(SHK)}catch(e){}window.__evoShare=null;if(!d)return false;
   const t=String(d.title||'').trim();let x=String(d.text||'');if(d.url&&!x.includes(d.url))x=(x?x+'\n':'')+d.url;
@@ -1312,7 +1330,7 @@ function shareTake(){let d=window.__evoShare||null;try{const v=sessionStorage.ge
 {const st=setInterval(()=>{if(!sharePending())return clearInterval(st);if($('#welcome').classList.contains('on')||!$('#list').classList.contains('on')||document.querySelector('#authbox.on'))return;clearInterval(st);shareTake()},400)}
 
 /* ---------- v75: preferences, help and account settings ---------- */
-const APP_VER='193',APP_REL='1.0'; /* APP_VER = build (cache) number; APP_REL = the version people see */
+const APP_VER='194',APP_REL='1.0'; /* APP_VER = build (cache) number; APP_REL = the version people see */
 const PREF=(()=>{const o={theme:'dark',lang:'en',awake:1,dim:1,aura:1,fscr:1,font:32};try{Object.assign(o,JSON.parse(localStorage.getItem('evo.prefs')||'{}'))}catch(e){}return o})();
 const prefSave=()=>{try{localStorage.setItem('evo.prefs',JSON.stringify(PREF))}catch(e){}};
 const LID=new Set();
