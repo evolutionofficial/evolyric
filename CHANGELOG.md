@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## v195 – Open a song to play from EvoList
+- The EvoList link also accepts `&evm=play`: it opens the song in the lyric screen (not the editor) once it is in your library. Same matching and 25 s wait as v194.
+
 ## v194 – Open a song in the editor from EvoList
 - `evolyric.com/?evedit=<id>&evt=<title>&eva=<artist>` (used by the Edit in EvoLyric button in EvoList) opens the editor on that song once it is in your library. It waits up to 25 s for a song that is still syncing from your account, matches by id first and then by title + artist, and only opens the editor (it never changes or creates songs). If the song is not found it says so.
 
